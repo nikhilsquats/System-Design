@@ -1,0 +1,116 @@
+ELevator
+
+- User should be able to call a elevator
+- User should be able to go to destionation floor
+- Doors should open/close automatically based on reaching dst
+
+enum Direction{
+	UP,DOWN
+}
+
+enum ElevatorStatus{
+	IDLE,Moving
+}
+
+enum DoorState{
+	Open, Closed
+}
+
+abstract class Request{
+	int floor;
+}
+
+class ExternalRequest implements Request{
+	Direction direction;
+
+	ExternalRequest(int floor, Direction direction){
+		super(floor);
+		this.direction=direction;
+	}	
+}
+
+class InternalRequest implements Request{
+	InternalRequest(int floor){
+		super(floor);
+	}	
+}
+
+//strategy pattern for scheduling 
+interface Scheduler{
+	Elevator assignElevator(List<Elevator> elevators, ExternalRequest request);
+}
+
+class RoundRobinScheduler implements Scheduler{
+	@Override
+	Elevator assignElevator(List<Elevator> elevators, ExternalRequest request){
+
+	}
+}
+
+class FIFOScheduler implements Scheduler{
+	@Override
+	Elevator assignElevator(List<Elevator> elevators, ExternalRequest request){
+
+	}
+}
+
+
+class Eleavator{
+	String elevatorId;
+	TreeSet<Request> requests;
+	ElevatorStatus elevatorStatus;
+	int currFloor;
+	DoorState doorState;
+
+	void addRequest(Request request){
+		requests.add(request);
+		if(elevatorStatus==ElevatorStatus.IDLE) move();
+	}
+
+	void move(){
+
+	}
+
+	void openDoor(){
+
+	}
+
+	void closeDoor(){
+
+	}
+}
+
+class ElevatorController{
+	List<Elevator> elevators;
+	Scheduler scheduler;
+
+	ElevatorController(List<Elevator> elevators, Scheduler scheduler){
+
+	}
+
+
+	void handleExternalRequest(ExternalRequest request){
+
+	}
+
+	void handleInternalRequest(String elevatorId, InternalRequest request){
+
+	}
+}
+
+
+
+============ Client Code ============
+
+Eleavtor e1=new Eleavtor();
+Eleavtor e2=new Eleavtor();
+
+List<Eleavtor> elevators;
+elevators.add(e1);
+elevators.add(e2);
+
+ElevatorController controller=new ElevatorController(elevators, new RoundRobinScheduler());
+
+controller.handleExternalRequest(new ExternalRequest(5,Direction.UP));
+
+controller.handleInternalRequest("E1",new InternalRequest(3));
